@@ -11,6 +11,34 @@
 			<source>New question</source>
 			<target>Neue Frage</target>
 		</trans-unit>
+		<trans-unit id="flexform.source" approved="yes">
+			<source>Question source</source>
+			<target>Quelle der Fragen</target>
+		</trans-unit>
+		<trans-unit id="flexform.source.description" approved="yes">
+			<source>Which questions the list shows.</source>
+			<target>Welche Fragen die Liste anzeigt.</target>
+		</trans-unit>
+		<trans-unit id="flexform.source.categories" approved="yes">
+			<source>Questions of the categories</source>
+			<target>Fragen der Kategorien</target>
+		</trans-unit>
+		<trans-unit id="flexform.source.all" approved="yes">
+			<source>All questions</source>
+			<target>Alle Fragen</target>
+		</trans-unit>
+		<trans-unit id="flexform.source.uncategorized" approved="yes">
+			<source>Questions without a category</source>
+			<target>Fragen ohne Kategorie</target>
+		</trans-unit>
+		<trans-unit id="flexform.onlyThisPage" approved="yes">
+			<source>Only questions from this page</source>
+			<target>Nur Fragen von dieser Seite</target>
+		</trans-unit>
+		<trans-unit id="flexform.onlyThisPage.description" approved="yes">
+			<source>Show only questions stored on the page of this plugin, not those from other pages.</source>
+			<target>Nur Fragen anzeigen, die auf der Seite dieses Plugins gespeichert sind, nicht die von anderen Seiten.</target>
+		</trans-unit>
 		<trans-unit id="flexform.topMode" approved="yes">
 			<source>Top questions mode</source>
 			<target>Top-Fragen Modus</target>

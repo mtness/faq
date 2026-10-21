@@ -30,7 +30,39 @@
                             <type>check</type>
                         </config>
                     </settings.faq.enablePagination>
+                    <settings.faq.source>
+                        <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source</label>
+                        <description>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.description</description>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.categories</label>
+                                    <value>categories</value>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.all</label>
+                                    <value>all</value>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.uncategorized</label>
+                                    <value>uncategorized</value>
+                                </numIndex>
+                            </items>
+                            <default>categories</default>
+                        </config>
+                    </settings.faq.source>
+                    <settings.faq.onlyThisPage>
+                        <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.onlyThisPage</label>
+                        <description>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.onlyThisPage.description</description>
+                        <config>
+                            <type>check</type>
+                        </config>
+                    </settings.faq.onlyThisPage>
                     <settings.initialCategory>
+                        <displayCond>FIELD:settings.faq.source:=:categories</displayCond>
                         <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.initialCategory</label>
                         <description>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.initialCategory.description</description>
                         <config>

@@ -9,6 +9,27 @@
 		<trans-unit id="flexform.faqEnter.title">
 			<source>New question</source>
 		</trans-unit>
+		<trans-unit id="flexform.source">
+			<source>Question source</source>
+		</trans-unit>
+		<trans-unit id="flexform.source.description">
+			<source>Which questions the list shows.</source>
+		</trans-unit>
+		<trans-unit id="flexform.source.categories">
+			<source>Questions of the categories</source>
+		</trans-unit>
+		<trans-unit id="flexform.source.all">
+			<source>All questions</source>
+		</trans-unit>
+		<trans-unit id="flexform.source.uncategorized">
+			<source>Questions without a category</source>
+		</trans-unit>
+		<trans-unit id="flexform.onlyThisPage">
+			<source>Only questions from this page</source>
+		</trans-unit>
+		<trans-unit id="flexform.onlyThisPage.description">
+			<source>Show only questions stored on the page of this plugin, not those from other pages.</source>
+		</trans-unit>
 		<trans-unit id="flexform.topMode">
 			<source>Top questions mode</source>
 		</trans-unit>
