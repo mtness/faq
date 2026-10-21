@@ -34,13 +34,21 @@
     "issues": "https://github.com/lochmueller/faq/issues"
   },
   "require-dev": {
-    "friendsofphp/php-cs-fixer": "^3.22"
+    "friendsofphp/php-cs-fixer": "^3.22",
+    "typo3/testing-framework": "^9.7",
+    "typo3/cms-backend": "^13.4 || ^14.3",
+    "typo3/cms-extbase": "^13.4 || ^14.3",
+    "typo3/cms-fluid": "^13.4 || ^14.3",
+    "typo3/cms-frontend": "^13.4 || ^14.3",
+    "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
+    "typo3/cms-rte-ckeditor": "^13.4 || ^14.3"
   },
   "config": {
     "vendor-dir": ".Build/vendor",
     "bin-dir": ".Build/bin",
     "allow-plugins": {
-      "typo3/cms-composer-installers": true
+      "typo3/cms-composer-installers": true,
+      "typo3/class-alias-loader": true
     }
   },
   "extra": {
@@ -56,6 +64,7 @@
   "scripts": {
     "code": [
       "php-cs-fixer fix --config .php-cs-fixer.php"
-    ]
+    ],
+    "test:functional": "typo3DatabaseDriver=${typo3DatabaseDriver:-pdo_sqlite} phpunit -c Build/FunctionalTests.xml"
   }
 }

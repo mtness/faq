@@ -1,0 +1,20 @@
+"pages"
+,"uid","pid","title","doktype"
+,1,0,"Root",1
+,2,0,"Other",1
+"tx_faq_domain_model_questioncategory"
+,"uid","pid","title","tx_faq_page","deleted"
+,1,1,"First category",0,0
+,2,1,"Deleted category",0,1
+"tx_faq_domain_model_question"
+,"uid","pid","title","tt_content","deleted"
+,1,1,"Categorised",0,0
+,2,1,"Uncategorised on page one",0,0
+,3,2,"Uncategorised on page two",0,0
+,4,1,"Entered in plugin 7",7,0
+,5,1,"Only in a deleted category",0,0
+,6,1,"Deleted question",0,1
+"tx_faq_mm_question_questioncategory"
+,"uid_local","uid_foreign","sorting","sorting_foreign"
+,1,1,1,0
+,5,2,1,0

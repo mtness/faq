@@ -3,3 +3,4 @@
 /.php-cs-fixer.cache
 /var
 /composer.lock
+/Build/.phpunit.cache
