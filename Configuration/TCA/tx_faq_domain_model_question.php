@@ -24,6 +24,9 @@ $tca = [
             'endtime' => 'endtime',
         ],
         'iconfile' => 'EXT:faq/Resources/Public/Icons/Question.png',
+        'security' => [
+            'ignorePageTypeRestriction' => true,
+        ],
         'sortby' => $enableManuallySorting ? 'sorting' : null,
     ],
     'types' => [
@@ -171,7 +174,6 @@ $tca = [
                 'minitems' => 0,
                 'maxitems' => 99,
                 'default' => 0,
-                'required' => true,
             ],
         ],
     ],

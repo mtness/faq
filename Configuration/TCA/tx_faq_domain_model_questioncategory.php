@@ -24,6 +24,9 @@ $tca = [
             'endtime' => 'endtime',
         ],
         'iconfile' => 'EXT:faq/Resources/Public/Icons/Question.png',
+        'security' => [
+            'ignorePageTypeRestriction' => true,
+        ],
         'sortby' => $enableManuallySorting ? 'sorting' : null,
     ],
     'types' => [
