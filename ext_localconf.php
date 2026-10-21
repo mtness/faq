@@ -14,9 +14,7 @@ ExtensionUtility::configurePlugin(
         FaqController::class => 'index',
     ],
     // Non-cacheable actions
-    [
-        FaqController::class => 'index',
-    ],
+    [],
     // Register as content element (CType)
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
@@ -28,9 +26,7 @@ ExtensionUtility::configurePlugin(
         FaqController::class => 'all',
     ],
     // Non-cacheable actions
-    [
-        FaqController::class => 'all',
-    ],
+    [],
     // Register as content element (CType)
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
@@ -56,9 +52,7 @@ ExtensionUtility::configurePlugin(
         FaqController::class => 'singleCategory',
     ],
     // Non-cacheable actions
-    [
-        FaqController::class => 'singleCategory',
-    ],
+    [],
     // Register as content element (CType)
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );

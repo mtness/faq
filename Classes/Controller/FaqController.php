@@ -8,6 +8,8 @@ use HDNET\Faq\Domain\Model\QuestionCategory;
 use HDNET\Faq\Domain\Repository\QuestionCategoryRepository;
 use HDNET\Faq\Domain\Repository\QuestionRepository;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\CacheDataCollector;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
@@ -19,6 +21,21 @@ class FaqController extends ActionController
         protected readonly QuestionRepository $questionRepository,
         protected readonly QuestionCategoryRepository $questionCategoryRepository,
     ) {
+    }
+
+    /**
+     * Records that are added, changed or removed later must flush the cached page, even
+     * where the list was empty before and no single record is tagged yet.
+     */
+    protected function initializeAction(): void
+    {
+        $cacheDataCollector = $this->request->getAttribute('frontend.cache.collector');
+        if ($cacheDataCollector instanceof CacheDataCollector) {
+            $cacheDataCollector->addCacheTags(
+                new CacheTag('tx_faq_domain_model_question'),
+                new CacheTag('tx_faq_domain_model_questioncategory'),
+            );
+        }
     }
 
     public function indexAction(?QuestionCategory $category = null): ResponseInterface
