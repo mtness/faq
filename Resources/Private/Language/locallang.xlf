@@ -24,6 +24,9 @@
 		<trans-unit id="flexform.source.uncategorized">
 			<source>Questions without a category</source>
 		</trans-unit>
+		<trans-unit id="flexform.source.own">
+			<source>Questions entered in this plugin (tab "Questions")</source>
+		</trans-unit>
 		<trans-unit id="flexform.onlyThisPage">
 			<source>Only questions from this page</source>
 		</trans-unit>

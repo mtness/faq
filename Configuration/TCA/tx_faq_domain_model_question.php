@@ -94,6 +94,11 @@ $tca = [
                 'type' => 'passthrough',
             ],
         ],
+        'tt_content' => [
+            'config' => [
+                'type' => 'passthrough',
+            ],
+        ],
         'tstamp' => [
             'exclude' => true,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.timestamp',

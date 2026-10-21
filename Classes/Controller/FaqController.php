@@ -31,6 +31,10 @@ class FaqController extends ActionController
                 $questions = $this->questionRepository->findAllQuestions($pid);
                 $categories = [];
                 break;
+            case 'own':
+                $questions = $this->questionRepository->findByContentElement((int)($this->getContentElementData()['uid'] ?? 0));
+                $categories = [];
+                break;
             case 'uncategorized':
                 $questions = $this->questionRepository->findWithoutCategory($pid);
                 $categories = [];
@@ -130,9 +134,14 @@ class FaqController extends ActionController
             return null;
         }
 
+        return (int)($this->getContentElementData()['pid'] ?? 0);
+    }
+
+    private function getContentElementData(): array
+    {
         $contentObject = $this->request->getAttribute('currentContentObject');
 
-        return $contentObject instanceof ContentObjectRenderer ? (int)($contentObject->data['pid'] ?? 0) : null;
+        return $contentObject instanceof ContentObjectRenderer ? $contentObject->data : [];
     }
 
     private function getCurrentPage(): int

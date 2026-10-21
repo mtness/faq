@@ -9,6 +9,15 @@
 		<trans-unit id="flexform.faqEnter.title">
 			<source>New question</source>
 		</trans-unit>
+		<trans-unit id="tab.questions">
+			<source>Questions</source>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_questions">
+			<source>Questions and answers</source>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_questions.description">
+			<source>Questions entered here belong to this plugin. To show them, set "Question source" in the plugin settings to "Questions entered in this plugin".</source>
+		</trans-unit>
 		<trans-unit id="flexform.topMode">
 			<source>Top questions mode</source>
 		</trans-unit>

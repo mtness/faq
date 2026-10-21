@@ -50,6 +50,10 @@
                                     <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.uncategorized</label>
                                     <value>uncategorized</value>
                                 </numIndex>
+                                <numIndex index="3" type="array">
+                                    <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.source.own</label>
+                                    <value>own</value>
+                                </numIndex>
                             </items>
                             <default>categories</default>
                         </config>

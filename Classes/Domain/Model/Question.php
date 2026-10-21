@@ -37,6 +37,13 @@ class Question extends AbstractModel
     protected $categories;
 
     /**
+     * Uid of the content element this question is entered in (0: standalone record).
+     *
+     * @var int
+     */
+    protected $ttContent = 0;
+
+    /**
      * @var \DateTime
      */
     protected $crdate;
@@ -114,6 +121,11 @@ class Question extends AbstractModel
     public function getCategories(): ObjectStorage
     {
         return $this->categories;
+    }
+
+    public function getTtContent(): int
+    {
+        return $this->ttContent;
     }
 
     public function getCrdate(): \DateTime

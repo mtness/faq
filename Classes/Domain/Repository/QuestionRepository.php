@@ -91,6 +91,18 @@ class QuestionRepository extends Repository
     }
 
     /**
+     * Questions entered inside one content element, in the order of the editor.
+     */
+    public function findByContentElement(int $contentElementUid): QueryResultInterface
+    {
+        $query = $this->createQuery();
+        $query->matching($query->equals('ttContent', $contentElementUid));
+        $query->setOrderings(['sorting' => QueryInterface::ORDER_ASCENDING]);
+
+        return $query->execute();
+    }
+
+    /**
      * Questions that are not assigned to any existing category.
      */
     public function findWithoutCategory(?int $pid = null): QueryResultInterface

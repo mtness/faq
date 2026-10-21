@@ -11,6 +11,34 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 (static function (): void {
     $isV14OrNewer = (new Typo3Version())->getMajorVersion() >= 14;
 
+    ExtensionManagementUtility::addTCAcolumns('tt_content', [
+        'tx_faq_questions' => [
+            'label' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_questions',
+            'description' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_questions.description',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_faq_domain_model_question',
+                'foreign_field' => 'tt_content',
+                'foreign_sortby' => 'sorting',
+                'appearance' => [
+                    'collapseAll' => true,
+                    'useSortable' => true,
+                    'levelLinksPosition' => 'both',
+                    'enabledControls' => [
+                        'info' => false,
+                    ],
+                ],
+                'overrideChildTca' => [
+                    'types' => [
+                        '1' => [
+                            'showitem' => 'title, answer, hidden',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ]);
+
     $plugins = [
         'Faq' => [
             'title' => 'FAQ',
@@ -67,4 +95,11 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
             'after:palette:headers',
         );
     }
+
+    ExtensionManagementUtility::addToAllTCAtypes(
+        'tt_content',
+        '--div--;LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tab.questions, tx_faq_questions',
+        'faq_faq',
+        'after:pi_flexform',
+    );
 })();

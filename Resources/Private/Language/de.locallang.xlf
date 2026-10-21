@@ -31,6 +31,10 @@
 			<source>Questions without a category</source>
 			<target>Fragen ohne Kategorie</target>
 		</trans-unit>
+		<trans-unit id="flexform.source.own" approved="yes">
+			<source>Questions entered in this plugin (tab "Questions")</source>
+			<target>In diesem Plugin erfasste Fragen (Reiter "Fragen")</target>
+		</trans-unit>
 		<trans-unit id="flexform.onlyThisPage" approved="yes">
 			<source>Only questions from this page</source>
 			<target>Nur Fragen von dieser Seite</target>

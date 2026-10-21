@@ -11,6 +11,18 @@
 			<source>New question</source>
 			<target>Neue Frage</target>
 		</trans-unit>
+		<trans-unit id="tab.questions" approved="yes">
+			<source>Questions</source>
+			<target>Fragen</target>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_questions" approved="yes">
+			<source>Questions and answers</source>
+			<target>Fragen und Antworten</target>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_questions.description" approved="yes">
+			<source>Questions entered here belong to this plugin. To show them, set "Question source" in the plugin settings to "Questions entered in this plugin".</source>
+			<target>Hier erfasste Fragen gehören zu diesem Plugin. Zur Anzeige die "Quelle der Fragen" in den Plugin-Einstellungen auf "In diesem Plugin erfasste Fragen" stellen.</target>
+		</trans-unit>
 		<trans-unit id="flexform.topMode" approved="yes">
 			<source>Top questions mode</source>
 			<target>Top-Fragen Modus</target>
