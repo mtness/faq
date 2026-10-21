@@ -39,12 +39,15 @@ class OwnedCategoryHook
         }
 
         $this->run(static function (OwnedCategoryService $service) use ($contentUids, $questionUids, $pageUids): void {
-            foreach ($contentUids as $contentUid) {
-                $service->syncContentElement($contentUid);
+            foreach ($questionUids as $questionUid) {
+                $contentUid = $service->getContentUidOfQuestion($questionUid);
+                if ($contentUid > 0 && !in_array($contentUid, $contentUids, true)) {
+                    $contentUids[] = $contentUid;
+                }
             }
 
-            foreach ($questionUids as $questionUid) {
-                $service->syncQuestion($questionUid);
+            foreach ($contentUids as $contentUid) {
+                $service->syncContentElement($contentUid);
             }
 
             foreach ($pageUids as $pageUid) {
@@ -56,32 +59,29 @@ class OwnedCategoryHook
     }
 
     /**
-     * @param int|string $id
-     * @param mixed $value
-     * @param mixed $pasteUpdate
+     * Runs after copied records got their relations remapped, so the questions of a copy already know their category.
      */
-    public function processCmdmap_postProcess(string $command, string $table, $id, $value, DataHandler $dataHandler, $pasteUpdate): void
+    public function processCmdmap_afterFinish(DataHandler $dataHandler): void
     {
-        if (self::$running || !in_array($table, ['tt_content', 'tx_faq_domain_model_question', 'pages'], true)) {
+        if (self::$running || [] === array_intersect_key($dataHandler->cmdmap, array_flip(['tt_content', 'tx_faq_domain_model_question', 'pages']))) {
             return;
         }
 
-        $contentUids = [];
-        if (in_array($command, ['copy', 'move'], true)) {
-            if ('tt_content' === $table) {
-                $contentUids = 'copy' === $command
-                    ? array_values($dataHandler->copyMappingArray_merged['tt_content'] ?? [])
-                    : [(int)$id];
-            } elseif ('pages' === $table && 'copy' === $command) {
-                $contentUids = array_values($dataHandler->copyMappingArray_merged['tt_content'] ?? []);
+        $contentUids = array_map('intval', array_values($dataHandler->copyMappingArray_merged['tt_content'] ?? []));
+        foreach ($dataHandler->cmdmap['tt_content'] ?? [] as $id => $commands) {
+            if (isset($commands['move'])) {
+                $contentUids[] = (int)$id;
             }
-        } elseif (!in_array($command, ['delete', 'undelete'], true)) {
-            return;
         }
 
-        $this->run(static function (OwnedCategoryService $service) use ($contentUids): void {
+        $contentUids = array_values(array_unique($contentUids));
+        $categoryUids = array_map('intval', array_values($dataHandler->copyMappingArray_merged['tx_faq_domain_model_questioncategory'] ?? []));
+
+        $this->run(static function (OwnedCategoryService $service) use ($contentUids, $categoryUids): void {
+            $service->repairCopiedPageCategories($categoryUids);
+
             foreach ($contentUids as $contentUid) {
-                $service->syncContentElement((int)$contentUid);
+                $service->syncContentElement($contentUid);
             }
 
             $service->removeUnusedPageCategories();

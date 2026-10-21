@@ -33,19 +33,15 @@ class OwnedCategoryService
     }
 
     /**
-     * Assign the inline questions of the plugin a question is entered in.
+     * Uid of the plugin a question is entered in, 0 for a standalone question.
      */
-    public function syncQuestion(int $questionUid): void
+    public function getContentUidOfQuestion(int $questionUid): int
     {
-        $contentUid = $this->connectionPool->getConnectionForTable(self::TABLE_QUESTION)->select(
+        return (int)$this->connectionPool->getConnectionForTable(self::TABLE_QUESTION)->select(
             ['tt_content'],
             self::TABLE_QUESTION,
             ['uid' => $questionUid]
         )->fetchOne();
-
-        if ($contentUid > 0) {
-            $this->syncContentElement((int)$contentUid);
-        }
     }
 
     /**
@@ -97,6 +93,22 @@ class OwnedCategoryService
 
         if (false !== $category && '' !== $title && $category['title'] !== $title) {
             $this->process([self::TABLE_CATEGORY => [(int)$category['uid'] => ['title' => $title]]]);
+        }
+    }
+
+    /**
+     * A page category that was copied together with its page belongs to the new page.
+     *
+     * @param int[] $categoryUids
+     */
+    public function repairCopiedPageCategories(array $categoryUids): void
+    {
+        $connection = $this->connectionPool->getConnectionForTable(self::TABLE_CATEGORY);
+        foreach ($categoryUids as $categoryUid) {
+            $row = $connection->select(['pid', 'tx_faq_page'], self::TABLE_CATEGORY, ['uid' => $categoryUid])->fetchAssociative();
+            if (false !== $row && (int)$row['tx_faq_page'] > 0 && (int)$row['tx_faq_page'] !== (int)$row['pid']) {
+                $connection->update(self::TABLE_CATEGORY, ['tx_faq_page' => (int)$row['pid']], ['uid' => $categoryUid]);
+            }
         }
     }
 
@@ -165,7 +177,7 @@ class OwnedCategoryService
                 'mm',
                 self::TABLE_QUESTION,
                 'question',
-                $queryBuilder->expr()->and(
+                (string)$queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('question.uid', $queryBuilder->quoteIdentifier('mm.uid_local')),
                     $queryBuilder->expr()->eq('question.deleted', 0)
                 )
@@ -250,7 +262,7 @@ class OwnedCategoryService
                 'content',
                 self::TABLE_QUESTION,
                 'question',
-                $queryBuilder->expr()->and(
+                (string)$queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('question.tt_content', $queryBuilder->quoteIdentifier('content.uid')),
                     $queryBuilder->expr()->eq('question.deleted', 0)
                 )

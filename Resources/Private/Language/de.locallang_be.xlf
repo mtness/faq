@@ -19,10 +19,6 @@
 			<source>Other FAQ plugins find the questions of this plugin through this category. Leave empty to use a category named like this page. With several plugins on one page, choose a category for at least one of them.</source>
 			<target>Andere FAQ-Plugins finden die Fragen dieses Plugins über diese Kategorie. Leer lassen, um eine Kategorie mit dem Namen dieser Seite zu verwenden. Bei mehreren Plugins auf einer Seite für mindestens eines eine Kategorie wählen.</target>
 		</trans-unit>
-		<trans-unit id="tt_content.tx_faq_category.page" approved="yes">
-			<source>Category named like the page</source>
-			<target>Kategorie mit dem Namen der Seite</target>
-		</trans-unit>
 		<trans-unit id="warning.sharedPageCategory.title" approved="yes">
 			<source>FAQ plugins share one category</source>
 			<target>FAQ-Plugins teilen sich eine Kategorie</target>
@@ -30,6 +26,10 @@
 		<trans-unit id="warning.sharedPageCategory.message" approved="yes">
 			<source>Another FAQ plugin on this page also uses the page category. Choose a category for one of the plugins, otherwise their questions are merged.</source>
 			<target>Ein weiteres FAQ-Plugin auf dieser Seite verwendet ebenfalls die Seitenkategorie. Für eines der Plugins eine Kategorie wählen, sonst werden die Fragen zusammengeführt.</target>
+		</trans-unit>
+		<trans-unit id="preview.questions" approved="yes">
+			<source>Questions</source>
+			<target>Fragen</target>
 		</trans-unit>
 		<trans-unit id="tab.questions" approved="yes">
 			<source>Questions</source>

@@ -142,7 +142,7 @@ class QuestionRepository extends Repository
                 'mm',
                 'tx_faq_domain_model_questioncategory',
                 'category',
-                $queryBuilder->expr()->and(
+                (string)$queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('category.uid', $queryBuilder->quoteIdentifier('mm.uid_foreign')),
                     $queryBuilder->expr()->eq('category.deleted', 0)
                 )
