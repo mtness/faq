@@ -9,6 +9,14 @@
 									arguments="{element: element}"/>
 			</f:for>
 		</ul>
+		<f:if condition="{uncategorizedQuestions}">
+			<f:if condition="{questionsPerCategory}">
+				<h2><f:translate key="uncategorized_questions">Other questions</f:translate></h2>
+			</f:if>
+			<f:for each="{uncategorizedQuestions}" as="question">
+				<f:render partial="Faq/Answer" arguments="{question: question}"/>
+			</f:for>
+		</f:if>
 	</div>
 
 </f:section>

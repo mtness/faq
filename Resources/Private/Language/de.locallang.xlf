@@ -131,6 +131,10 @@
 			<source>No questions found.</source>
 			<target>Es konnten keine FAQ gefunden werden.</target>
 		</trans-unit>
+		<trans-unit id="uncategorized_questions" approved="yes">
+			<source>Other questions</source>
+			<target>Weitere Fragen</target>
+		</trans-unit>
 		<trans-unit id="tt_content.hdnet_faq.header" approved="yes">
 			<source>hdnet_faq (Header)</source>
 			<target>hdnet_faq (Header)</target>

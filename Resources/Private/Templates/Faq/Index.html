@@ -1,7 +1,9 @@
 <f:layout name="Default"/>
 
 <f:section name="content">
-	<f:render partial="Faq/Categories" arguments="{categories: categories}"/>
+	<f:if condition="{categories}">
+		<f:render partial="Faq/Categories" arguments="{categories: categories}"/>
+	</f:if>
 	<f:if condition="{questions}">
 		<f:then>
 			<div class="row">

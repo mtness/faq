@@ -76,6 +76,7 @@ class FaqController extends ActionController
 
         $this->view->assignMultiple([
             'questionsPerCategory' => $questionsPerCategory,
+            'uncategorizedQuestions' => $this->questionRepository->findWithoutCategory(),
             'categories' => $this->questionCategoryRepository->findByParent(0),
         ]);
 

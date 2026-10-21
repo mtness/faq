@@ -105,6 +105,9 @@
 		<trans-unit id="no_questions_found">
 			<source>No questions found.</source>
 		</trans-unit>
+		<trans-unit id="uncategorized_questions">
+			<source>Other questions</source>
+		</trans-unit>
 		<trans-unit id="sysfolder">
 			<source>FAQ</source>
 		</trans-unit>
