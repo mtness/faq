@@ -16,3 +16,9 @@ services:
   HDNET\Faq\Controller\QuestionController:
     arguments:
       $questionFormFactory: '@HDNET\Faq\Domain\Factory\QuestionFormFactory'
+
+  HDNET\Faq\DataHandling\OwnedCategoryHook:
+    public: true
+
+  HDNET\Faq\Service\OwnedCategoryService:
+    public: true

@@ -9,6 +9,21 @@
 		<trans-unit id="flexform.faqEnter.title">
 			<source>New question</source>
 		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_category">
+			<source>Category of these questions</source>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_category.description">
+			<source>Other FAQ plugins find the questions of this plugin through this category. Leave empty to use a category named like this page. With several plugins on one page, choose a category for at least one of them.</source>
+		</trans-unit>
+		<trans-unit id="tt_content.tx_faq_category.page">
+			<source>Category named like the page</source>
+		</trans-unit>
+		<trans-unit id="warning.sharedPageCategory.title">
+			<source>FAQ plugins share one category</source>
+		</trans-unit>
+		<trans-unit id="warning.sharedPageCategory.message">
+			<source>Another FAQ plugin on this page also uses the page category. Choose a category for one of the plugins, otherwise their questions are merged.</source>
+		</trans-unit>
 		<trans-unit id="tab.questions">
 			<source>Questions</source>
 		</trans-unit>

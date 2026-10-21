@@ -10,5 +10,6 @@ CREATE TABLE tx_faq_domain_model_question (
 );
 
 CREATE TABLE tx_faq_domain_model_questioncategory (
-    sorting int DEFAULT 0 NOT NULL
+    sorting int DEFAULT 0 NOT NULL,
+    tx_faq_page int unsigned DEFAULT 0 NOT NULL
 );

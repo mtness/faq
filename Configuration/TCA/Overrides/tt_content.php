@@ -12,6 +12,32 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
     $isV14OrNewer = (new Typo3Version())->getMajorVersion() >= 14;
 
     ExtensionManagementUtility::addTCAcolumns('tt_content', [
+        'tx_faq_category' => [
+            'label' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_category',
+            'description' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_category.description',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    [
+                        'label' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_category.page',
+                        'value' => 0,
+                    ],
+                ],
+                'default' => 0,
+                'foreign_table' => 'tx_faq_domain_model_questioncategory',
+                'foreign_table_where' => 'AND {#tx_faq_domain_model_questioncategory}.{#sys_language_uid} IN (-1, 0) AND {#tx_faq_domain_model_questioncategory}.{#tx_faq_page} = 0 ORDER BY {#tx_faq_domain_model_questioncategory}.{#title}',
+                'fieldControl' => [
+                    'addRecord' => [
+                        'disabled' => false,
+                        'options' => [
+                            'pid' => '###CURRENT_PID###',
+                            'setValue' => 'set',
+                        ],
+                    ],
+                ],
+            ],
+        ],
         'tx_faq_questions' => [
             'label' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_questions',
             'description' => 'LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tt_content.tx_faq_questions.description',
@@ -98,7 +124,7 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
     ExtensionManagementUtility::addToAllTCAtypes(
         'tt_content',
-        '--div--;LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tab.questions, tx_faq_questions',
+        '--div--;LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tab.questions, tx_faq_category, tx_faq_questions',
         'faq_faq',
         'after:pi_flexform',
     );

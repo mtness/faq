@@ -3,6 +3,7 @@
 defined('TYPO3') or die();
 
 use HDNET\Faq\Controller\FaqController;
+use HDNET\Faq\DataHandling\OwnedCategoryHook;
 use HDNET\Faq\Controller\QuestionController;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
@@ -56,3 +57,6 @@ ExtensionUtility::configurePlugin(
     // Register as content element (CType)
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
+
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = OwnedCategoryHook::class;
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass'][] = OwnedCategoryHook::class;
