@@ -41,15 +41,15 @@ final class FaqBackendPreview
         }
 
         $items = '';
-        foreach (array_slice($titles, 0, self::MAX_QUESTIONS) as $title) {
+        foreach (\array_slice($titles, 0, self::MAX_QUESTIONS) as $title) {
             $items .= '<li>' . htmlspecialchars((string)$title) . '</li>';
         }
 
-        $more = count($titles) > self::MAX_QUESTIONS ? '<p>…</p>' : '';
+        $more = \count($titles) > self::MAX_QUESTIONS ? '<p>…</p>' : '';
         $label = $GLOBALS['LANG']?->sL('LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:preview.questions') ?: 'Questions';
 
         $event->setPreviewContent(
-            '<p><strong>' . htmlspecialchars($label) . ' (' . count($titles) . ')</strong></p><ol>' . $items . '</ol>' . $more
+            '<p><strong>' . htmlspecialchars($label) . ' (' . \count($titles) . ')</strong></p><ol>' . $items . '</ol>' . $more
         );
     }
 }

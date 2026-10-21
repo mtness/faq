@@ -23,21 +23,6 @@ class FaqController extends ActionController
     ) {
     }
 
-    /**
-     * Records that are added, changed or removed later must flush the cached page, even
-     * where the list was empty before and no single record is tagged yet.
-     */
-    protected function initializeAction(): void
-    {
-        $cacheDataCollector = $this->request->getAttribute('frontend.cache.collector');
-        if ($cacheDataCollector instanceof CacheDataCollector) {
-            $cacheDataCollector->addCacheTags(
-                new CacheTag('tx_faq_domain_model_question'),
-                new CacheTag('tx_faq_domain_model_questioncategory'),
-            );
-        }
-    }
-
     public function indexAction(?QuestionCategory $category = null): ResponseInterface
     {
         $source = (string)($this->settings['faq']['source'] ?? 'categories');
@@ -123,6 +108,21 @@ class FaqController extends ActionController
         ]);
 
         return $this->htmlResponse();
+    }
+
+    /**
+     * Records that are added, changed or removed later must flush the cached page, even
+     * where the list was empty before and no single record is tagged yet.
+     */
+    protected function initializeAction(): void
+    {
+        $cacheDataCollector = $this->request->getAttribute('frontend.cache.collector');
+        if ($cacheDataCollector instanceof CacheDataCollector) {
+            $cacheDataCollector->addCacheTags(
+                new CacheTag('tx_faq_domain_model_question'),
+                new CacheTag('tx_faq_domain_model_questioncategory'),
+            );
+        }
     }
 
     private function getQuestionRec(QuestionCategory $category): array

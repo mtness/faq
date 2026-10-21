@@ -41,7 +41,7 @@ class OwnedCategoryHook
         $this->run(static function (OwnedCategoryService $service) use ($contentUids, $questionUids, $pageUids): void {
             foreach ($questionUids as $questionUid) {
                 $contentUid = $service->getContentUidOfQuestion($questionUid);
-                if ($contentUid > 0 && !in_array($contentUid, $contentUids, true)) {
+                if ($contentUid > 0 && !\in_array($contentUid, $contentUids, true)) {
                     $contentUids[] = $contentUid;
                 }
             }
