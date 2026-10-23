@@ -31,10 +31,6 @@
 			<source>Questions</source>
 			<target>Fragen</target>
 		</trans-unit>
-		<trans-unit id="tab.questions" approved="yes">
-			<source>Questions</source>
-			<target>Fragen</target>
-		</trans-unit>
 		<trans-unit id="tt_content.tx_faq_questions" approved="yes">
 			<source>Questions and answers</source>
 			<target>Fragen und Antworten</target>

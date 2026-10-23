@@ -43,7 +43,7 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
                 'appearance' => [
                     'collapseAll' => true,
                     'useSortable' => true,
-                    'levelLinksPosition' => 'both',
+                    'levelLinksPosition' => 'bottom',
                     'enabledControls' => [
                         'info' => false,
                     ],
@@ -86,7 +86,7 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
                 'Faq',
                 $pluginName,
                 $plugin['title'],
-                'extension-faq',
+                'faq-plugin',
                 'plugins',
                 '',
                 $plugin['flexForm'],
@@ -100,7 +100,7 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
             'Faq',
             $pluginName,
             $plugin['title'],
-            'extension-faq',
+            'faq-plugin',
         );
 
         if ('' === $plugin['flexForm']) {
@@ -116,9 +116,11 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         );
     }
 
+    // The questions belong to the plugin, so they sit in the plugin tab right below the plugin settings
+    // instead of a tab of their own.
     ExtensionManagementUtility::addToAllTCAtypes(
         'tt_content',
-        '--div--;LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:tab.questions, tx_faq_category, tx_faq_questions',
+        'tx_faq_category, tx_faq_questions',
         'faq_faq',
         'after:pi_flexform',
     );

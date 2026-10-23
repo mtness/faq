@@ -24,9 +24,6 @@
 		<trans-unit id="preview.questions">
 			<source>Questions</source>
 		</trans-unit>
-		<trans-unit id="tab.questions">
-			<source>Questions</source>
-		</trans-unit>
 		<trans-unit id="tt_content.tx_faq_questions">
 			<source>Questions and answers</source>
 		</trans-unit>
