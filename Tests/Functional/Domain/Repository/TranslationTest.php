@@ -46,6 +46,16 @@ final class TranslationTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function inStrictModeOnlyTranslatedQuestionsAreListed(): void
+    {
+        $this->get(Context::class)->setAspect('language', new LanguageAspect(1, 1, LanguageAspect::OVERLAYS_OFF));
+
+        $questions = $this->get(QuestionRepository::class)->findAllQuestions()->toArray();
+
+        self::assertSame(['Categorised EN'], array_map(static fn (Question $question): string => $question->getTitle(), $questions));
+    }
+
+    #[Test]
     public function theTitleOfACategoryIsTranslated(): void
     {
         $titles = array_map(
