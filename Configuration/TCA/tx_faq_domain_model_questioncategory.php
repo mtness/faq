@@ -16,6 +16,8 @@ $tca = [
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'versioningWS' => true,
+        'languageField' => 'sys_language_uid',
+        'transOrigPointerField' => 'l10n_parent',
         'transOrigDiffSourceField' => 'l10n_diffsource',
         'delete' => 'deleted',
         'enablecolumns' => [
@@ -37,6 +39,7 @@ $tca = [
                     'title, parent, description',
                     '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language',
                     'sys_language_uid',
+                    'l10n_parent',
                     'l10n_diffsource',
                     '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access',
                     'hidden',
@@ -56,7 +59,6 @@ $tca = [
         ],
         'l10n_parent' => [
             'displayCond' => 'FIELD:sys_language_uid:>:0',
-            'exclude' => true,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
             'config' => [
                 'type' => 'select',
