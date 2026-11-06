@@ -32,10 +32,12 @@ final class FaqBackendPreview
         }
 
         $record = $event->getRecord();
+        // TYPO3 13 passes the row as array, TYPO3 14 a record object
+        $contentUid = \is_array($record) ? (int)($record['uid'] ?? 0) : (int)$record->getUid();
         $questions = $this->connectionPool->getConnectionForTable('tx_faq_domain_model_question')->select(
             ['title', 'answer'],
             'tx_faq_domain_model_question',
-            ['tt_content' => $record->getUid(), 'deleted' => 0],
+            ['tt_content' => $contentUid, 'deleted' => 0],
             [],
             ['sorting' => 'ASC'],
         )->fetchAllAssociative();
@@ -55,7 +57,7 @@ final class FaqBackendPreview
         }
 
         $more = \count($questions) > self::MAX_QUESTIONS ? '<p>…</p>' : '';
-        $label = $GLOBALS['LANG']?->sL('LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:preview.questions') ?: 'Questions';
+        $label = ($GLOBALS['LANG'] ?? null)?->sL('LLL:EXT:faq/Resources/Private/Language/locallang_be.xlf:preview.questions') ?: 'Questions';
 
         $event->setPreviewContent(
             '<p><strong>' . htmlspecialchars($label) . ' (' . \count($questions) . ')</strong></p><ol>' . $items . '</ol>' . $more
