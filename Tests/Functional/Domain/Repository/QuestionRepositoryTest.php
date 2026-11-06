@@ -28,7 +28,7 @@ final class QuestionRepositoryTest extends FunctionalTestCase
     public function findAllQuestionsReturnsQuestionsOfAllPages(): void
     {
         self::assertSame(
-            ['Categorised', 'Entered in plugin 7', 'Only in a deleted category', 'Uncategorised on page one', 'Uncategorised on page two'],
+            ['Categorised', 'Entered in plugin 7', 'Only in a deleted category', 'Second category question', 'Uncategorised on page one', 'Uncategorised on page two'],
             $this->titles($this->subject->findAllQuestions())
         );
     }
@@ -37,7 +37,7 @@ final class QuestionRepositoryTest extends FunctionalTestCase
     public function findAllQuestionsCanBeLimitedToOnePage(): void
     {
         self::assertSame(
-            ['Categorised', 'Entered in plugin 7', 'Only in a deleted category', 'Uncategorised on page one'],
+            ['Categorised', 'Entered in plugin 7', 'Only in a deleted category', 'Second category question', 'Uncategorised on page one'],
             $this->titles($this->subject->findAllQuestions(1))
         );
     }
@@ -65,6 +65,12 @@ final class QuestionRepositoryTest extends FunctionalTestCase
     {
         self::assertSame(['Categorised'], $this->titles($this->subject->findByCategories([1])));
         self::assertSame([], $this->titles($this->subject->findByCategories([1], 2)));
+    }
+
+    #[Test]
+    public function findByCategoriesAcceptsSeveralCategories(): void
+    {
+        self::assertSame(['Categorised', 'Second category question'], $this->titles($this->subject->findByCategories([1, 3])));
     }
 
     #[Test]

@@ -11,6 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -42,6 +43,13 @@ class FaqController extends ActionController
                 $categories = [];
                 break;
             default:
+                $selectedCategories = GeneralUtility::intExplode(',', (string)($this->settings['faq']['categories'] ?? ''), true);
+                if ([] !== $selectedCategories && !$category instanceof QuestionCategory) {
+                    $questions = $this->questionRepository->findByCategories($selectedCategories, $pid);
+                    $categories = [];
+                    break;
+                }
+
                 $categoryUid = $category instanceof QuestionCategory
                     ? (int)$category->getUid()
                     : (int)($this->settings['initialCategory'] ?? 0);

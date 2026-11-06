@@ -9,6 +9,12 @@
 		<trans-unit id="flexform.faqEnter.title">
 			<source>New question</source>
 		</trans-unit>
+		<trans-unit id="flexform.categories">
+			<source>Categories</source>
+		</trans-unit>
+		<trans-unit id="flexform.categories.description">
+			<source>Show the questions of these categories. Leave empty to use the initial category below.</source>
+		</trans-unit>
 		<trans-unit id="flexform.source">
 			<source>Question source</source>
 		</trans-unit>

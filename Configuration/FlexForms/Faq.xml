@@ -65,6 +65,20 @@
                             <type>check</type>
                         </config>
                     </settings.faq.onlyThisPage>
+                    <settings.faq.categories>
+                        <displayCond>FIELD:settings.faq.source:=:categories</displayCond>
+                        <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.categories</label>
+                        <description>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.categories.description</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectMultipleSideBySide</renderType>
+                            <foreign_table>tx_faq_domain_model_questioncategory</foreign_table>
+                            <foreign_table_where>AND tx_faq_domain_model_questioncategory.sys_language_uid IN (0,-1) ORDER BY tx_faq_domain_model_questioncategory.title</foreign_table_where>
+                            <size>8</size>
+                            <minitems>0</minitems>
+                            <maxitems>99</maxitems>
+                        </config>
+                    </settings.faq.categories>
                     <settings.initialCategory>
                         <displayCond>FIELD:settings.faq.source:=:categories</displayCond>
                         <label>LLL:EXT:faq/Resources/Private/Language/locallang.xlf:flexform.initialCategory</label>

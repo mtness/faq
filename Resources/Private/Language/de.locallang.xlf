@@ -11,6 +11,14 @@
 			<source>New question</source>
 			<target>Neue Frage</target>
 		</trans-unit>
+		<trans-unit id="flexform.categories" approved="yes">
+			<source>Categories</source>
+			<target>Kategorien</target>
+		</trans-unit>
+		<trans-unit id="flexform.categories.description" approved="yes">
+			<source>Show the questions of these categories. Leave empty to use the initial category below.</source>
+			<target>Zeigt die Fragen dieser Kategorien. Leer lassen, um die Start-Kategorie unten zu verwenden.</target>
+		</trans-unit>
 		<trans-unit id="flexform.source" approved="yes">
 			<source>Question source</source>
 			<target>Quelle der Fragen</target>
