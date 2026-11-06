@@ -40,6 +40,14 @@ The FAQ plugin offers these sources:
 With **Only questions from this page** the list shows just the questions stored on the page of the plugin. Without it,
 questions from all pages are listed.
 
+## Categories and languages
+
+* In *Questions of the categories* mode, choose one or several **Categories** in the plugin. The plugin then shows the
+  questions of exactly these categories. Without a choice, the initial category and its sub categories are used.
+* Questions and categories can be translated. Translated questions stay assigned to the categories of the default
+  language, and the title of a category is shown translated. In a language without translation the default language
+  record is shown if the site language falls back to it (mixed mode).
+
 ## Categories of the questions of a plugin
 
 Other plugins (FAQ All Categories, Single Category and the category mode of the FAQ plugin) find the questions that
