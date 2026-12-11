@@ -6,7 +6,7 @@
 		<ul>
 			<f:for each="{questionsPerCategory}" as="element">
 				<f:render partial="Faq/CategoryRec"
-									arguments="{element: element}"/>
+									arguments="{element: element, faqGroup: faqGroup}"/>
 			</f:for>
 		</ul>
 		<f:if condition="{uncategorizedQuestions}">
@@ -14,7 +14,7 @@
 				<h2><f:translate key="uncategorized_questions">Other questions</f:translate></h2>
 			</f:if>
 			<f:for each="{uncategorizedQuestions}" as="question">
-				<f:render partial="Faq/Answer" arguments="{question: question}"/>
+				<f:render partial="Faq/Answer" arguments="{question: question, faqGroup: faqGroup}"/>
 			</f:for>
 		</f:if>
 	</div>

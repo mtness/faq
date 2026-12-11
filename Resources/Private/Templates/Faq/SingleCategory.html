@@ -30,7 +30,7 @@
 								<f:if condition="{questionIterator.cycle} <= {settings.faq.itemsPerPage}">
 									<f:then>
 										<f:render partial="Faq/Answer"
-															arguments="{question: question}"/>
+															arguments="{question: question, faqGroup: faqGroup}"/>
 									</f:then>
 								</f:if>
 							</f:for>

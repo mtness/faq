@@ -10,7 +10,7 @@
 				<div class="col-12">
 					<div class="faq" itemscope itemtype="https://schema.org/FAQPage">
 						<f:for each="{paginator.paginatedItems}" as="question">
-							<f:render partial="Faq/Answer" arguments="{question: question}"/>
+							<f:render partial="Faq/Answer" arguments="{question: question, faqGroup: faqGroup}"/>
 						</f:for>
 					</div>
 					<f:if condition="{paginator.numberOfPages} > 1">

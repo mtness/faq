@@ -71,6 +71,7 @@ class FaqController extends ActionController
             'pagination' => $pagination,
             'pages' => range(1, $pagination->getLastPageNumber()),
             'categories' => $categories,
+            'faqGroup' => $this->getFaqGroupName(),
         ]);
 
         return $this->htmlResponse();
@@ -88,6 +89,7 @@ class FaqController extends ActionController
             'questionsPerCategory' => $questionsPerCategory,
             'uncategorizedQuestions' => $this->questionRepository->findWithoutCategory(),
             'categories' => $this->questionCategoryRepository->findByParent(0),
+            'faqGroup' => $this->getFaqGroupName(),
         ]);
 
         return $this->htmlResponse();
@@ -113,6 +115,7 @@ class FaqController extends ActionController
             'category' => $category,
             'questions' => $questions,
             'errors' => $errors,
+            'faqGroup' => $this->getFaqGroupName(),
         ]);
 
         return $this->htmlResponse();
@@ -177,5 +180,10 @@ class FaqController extends ActionController
             : 1;
 
         return max(1, $currentPage);
+    }
+
+    private function getFaqGroupName(): string
+    {
+        return 'faq-' . (int)($this->getContentElementData()['uid'] ?? 0);
     }
 }
